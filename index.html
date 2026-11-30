@@ -398,13 +398,13 @@
       これからのあなたを支える天然植物の処方を<br>
       導き出します。
     </p>
-    <button class="btn-primary" onclick="startQuiz()">問診をはじめる</button>
+    <button type="button" class="btn-primary" onclick="startQuiz()">問診をはじめる</button>
   </div>
 
   <!-- 2. 質問画面 -->
   <div id="quizView" class="quiz-view">
     <div class="progress-header">
-      <button id="backBtn" class="back-btn" onclick="prevQuestion()">← ひとつ戻る</button>
+      <button type="button" id="backBtn" class="back-btn" onclick="prevQuestion()">← ひとつ戻る</button>
       <span id="progressText">1 / 10</span>
     </div>
     <div class="progress-bar-bg">
@@ -440,34 +440,26 @@
     </div>
 
     <div class="action-group">
-      <button class="btn-primary" onclick="copyAndGoStores()">コードをコピーして申し込む（STORES）</button>
-      <button class="btn-outline" onclick="saveToLine()">診断結果を自分のLINEにメモする</button>
+      <button type="button" class="btn-primary" onclick="copyAndGoStores()">コードをコピーして申し込む（STORES）</button>
+      <button type="button" class="btn-outline" onclick="saveToLine()">診断結果を自分のLINEにメモする</button>
     </div>
 
     <p class="sns-notice">
       ※診断結果および実際の調合風景は、お名前や個人情報が特定されない形で、星薫のInstagram（リール動画・投稿）やnote等にてご紹介させていただく場合があります。あらかじめご了承ください（掲載を控えたい場合は、ご購入時の備考欄にてお知らせください）。
     </p>
 
-    <button class="retry-link" onclick="resetQuiz()">最初からやり直す</button>
+    <button type="button" class="retry-link" onclick="resetQuiz()">最初からやり直す</button>
   </div>
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script>
-  // STORESの商品ページURL
   const STORES_URL = "https://hoshinokaori.stores.jp/items/6b0cf8a9ec6b945b59741f74";
-
-  // 薫りの土台13種（【1】〜【12】および【30】オーストラリア白檀）
   const BASE_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 30];
-
-  // 後半枠の候補（【13】〜【29】、22・25は欠番）
   const EXTENDED_IDS = [13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 28, 29];
-
-  // 空枠を埋める際の土台優先順
   const BASE_FALLBACK_ORDER = [1, 9, 30, 2, 3, 6, 11, 4, 5, 7, 8, 10, 12];
 
-  // 質問データ（Q1〜Q9: 現状診断 / Q10: 未来の種）
   const questions = [
     {
       q: "今の「頭の静けさ」は？",
@@ -608,7 +600,7 @@
     const container = document.getElementById("questionContainer");
     let optionsHtml = qData.options.map((opt, idx) => {
       const isSelected = answers[currentStep] === idx ? "selected" : "";
-      return `<button class="option-btn ${isSelected}" onclick="selectOption(${idx}, this)">${opt.text}</button>`;
+      return `<button type="button" class="option-btn ${isSelected}" onclick="selectOption(${idx}, this)">${opt.text}</button>`;
     }).join("");
 
     container.innerHTML = `
@@ -653,7 +645,7 @@
       const optIdx = answers[i];
       if (optIdx !== null) {
         const opt = questions[i].options[optIdx];
-        if (opt.items.length > 0) {
+        if (opt.items && opt.items.length > 0) {
           readings.push(opt.reading);
           opt.items.forEach(id => {
             counts[id] = (counts[id] || 0) + 1;
@@ -678,7 +670,7 @@
     }
 
     const usedIds = new Set(baseSelected);
-    const q10Opt = questions[9].options[answers[9]];
+    const q10Opt = questions[9].options[answers[9]] || questions[9].options[0];
     const hasOverride = Array.isArray(q10Opt.futurePoolOverride);
 
     // 2. 未来枠（4つ目）の選定
@@ -705,7 +697,7 @@
       }
     }
 
-    // 3. 現状アクセント（3つ目）の選定（Q1〜Q9で出た後半枠を優先）
+    // 3. 現状アクセント（3つ目）の選定
     let currentAccent = null;
     for (let id of sortedIds) {
       if (EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
@@ -715,7 +707,7 @@
       }
     }
 
-    // 4. 3つ目・4つ目がまだ未定の場合は、集計上位の土台または土台候補だけで補完
+    // 4. 空いている枠は土台だけで補完
     if (currentAccent === null) {
       for (let id of sortedIds) {
         if (BASE_IDS.includes(id) && !usedIds.has(id)) {
@@ -757,7 +749,9 @@
     generatedCode = `HK-${formatNum(baseSelected[0])}.${formatNum(baseSelected[1])}-${formatNum(currentAccent)}.${formatNum(futureAccent)}`;
 
     const pickedReadings = readings.slice(0, 2).join("と、");
-    const baseText = `今のあなたには、${pickedReadings}が最も求められています。日々の揺らぎを優しく整え、本来の静けさへと立ち返るための土台を調合します。`;
+    const baseText = pickedReadings
+      ? `今のあなたには、${pickedReadings}が最も求められています。日々の揺らぎを優しく整え、本来の静けさへと立ち返るための土台を調合します。`
+      : `今のあなたには、穏やかな静けさと調和をそのまま保ち、内側の土台を健やかに整える処方が合っています。`;
     const futureText = q10Opt.reading + "を添えて仕上げます。";
 
     const newUrl = `${window.location.pathname}?code=${encodeURIComponent(generatedCode)}&b=${encodeURIComponent(baseText)}&f=${encodeURIComponent(futureText)}`;
