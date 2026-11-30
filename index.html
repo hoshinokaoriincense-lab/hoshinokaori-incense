@@ -461,8 +461,8 @@
   // 薫りの土台13種（【1】〜【12】および【30】オーストラリア白檀）
   const BASE_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 30];
 
-  // 後半枠の候補（【13】〜【29】、22・25は欠番）
-  const EXTENDED_IDS = [13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 28, 29];
+  // 後半枠の候補（【13】〜【29】、21・22・25は除外）
+  const EXTENDED_IDS = [13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 26, 27, 28, 29];
 
   // 質問データ（Q1〜Q9: 現状診断 / Q10: 未来の種）
   const questions = [
@@ -653,13 +653,15 @@
         if (opt.items.length > 0) {
           readings.push(opt.reading);
           opt.items.forEach(id => {
-            counts[id] = (counts[id] || 0) + 1;
+            if (id !== 21) {
+              counts[id] = (counts[id] || 0) + 1;
+            }
           });
         }
       }
     }
 
-    const sortedIds = Object.keys(counts).map(Number).sort((a, b) => counts[b] - counts[a]);
+    const sortedIds = Object.keys(counts).map(Number).filter(id => id !== 21).sort((a, b) => counts[b] - counts[a]);
 
     // 1. 土台（前半2つ）の選定
     let baseSelected = [];
@@ -681,7 +683,8 @@
     // 2. 未来枠（4つ目）の選定
     let futureAccent = null;
     if (hasOverride) {
-      for (let id of q10Opt.futurePoolOverride) {
+      const pool = q10Opt.futurePoolOverride.filter(id => id !== 21);
+      for (let id of pool) {
         if (!usedIds.has(id)) {
           futureAccent = id;
           usedIds.add(id);
@@ -689,12 +692,12 @@
         }
       }
       if (futureAccent === null) {
-        futureAccent = q10Opt.futurePoolOverride[0];
+        futureAccent = pool[0];
         usedIds.add(futureAccent);
       }
     } else {
       for (let id of q10Opt.items) {
-        if (EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
+        if (id !== 21 && EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
           futureAccent = id;
           usedIds.add(id);
           break;
@@ -705,7 +708,7 @@
     // 3. 現状アクセント（3つ目）の選定
     let currentAccent = null;
     for (let id of sortedIds) {
-      if (EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
+      if (id !== 21 && EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
         currentAccent = id;
         usedIds.add(id);
         break;
@@ -714,7 +717,7 @@
 
     if (currentAccent === null) {
       for (let id of q10Opt.items) {
-        if (EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
+        if (id !== 21 && EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
           currentAccent = id;
           usedIds.add(id);
           break;
@@ -723,8 +726,7 @@
     }
 
     // 4. もし未決定枠が残ったら補完（21は除外）
-    const fallbackExtended = EXTENDED_IDS.filter(id => id !== 21);
-    for (let extId of fallbackExtended) {
+    for (let extId of EXTENDED_IDS) {
       if (currentAccent === null && !usedIds.has(extId)) {
         currentAccent = extId;
         usedIds.add(extId);
@@ -736,7 +738,7 @@
     }
 
     if (currentAccent === null) {
-      currentAccent = fallbackExtended.find(id => !usedIds.has(id)) || 13;
+      currentAccent = EXTENDED_IDS.find(id => !usedIds.has(id)) || 13;
       usedIds.add(currentAccent);
     }
 
