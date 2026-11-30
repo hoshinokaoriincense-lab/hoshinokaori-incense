@@ -46,7 +46,6 @@
     flex-direction: column;
   }
 
-  /* ロゴエリア */
   .logo-area {
     display: flex;
     flex-direction: column;
@@ -62,7 +61,6 @@
     display: block;
   }
 
-  /* 共通ボタン */
   .btn-primary {
     background-color: var(--primary);
     color: #FFFFFF;
@@ -108,7 +106,6 @@
     background-color: var(--primary-light);
   }
 
-  /* トップ画面 */
   .intro-view {
     text-align: center;
     flex: 1;
@@ -142,7 +139,6 @@
     line-height: 1.85;
   }
 
-  /* 質問画面 */
   .quiz-view {
     display: none;
     flex: 1;
@@ -170,6 +166,7 @@
   .back-btn:disabled {
     color: transparent;
     cursor: default;
+    pointer-events: none;
   }
 
   .progress-bar-bg {
@@ -244,7 +241,6 @@
     color: #FFFFFF;
   }
 
-  /* 結果画面 */
   .result-view {
     display: none;
     animation: fadeIn 0.5s ease;
@@ -294,7 +290,6 @@
     line-height: 1.8;
   }
 
-  /* 調合コード表示ボックス */
   .code-box {
     background-color: #FFFFFF;
     border: 1.5px solid var(--primary);
@@ -333,7 +328,6 @@
     margin-bottom: 16px;
   }
 
-  /* SNS掲載に関する注意書き */
   .sns-notice {
     font-size: 11px;
     color: var(--text-sub);
@@ -356,7 +350,6 @@
     width: 100%;
   }
 
-  /* トースト通知 */
   .toast {
     position: fixed;
     bottom: 24px;
@@ -382,12 +375,10 @@
 <body>
 
 <div class="container">
-  <!-- ロゴ（リポジトリ直下に logo.png を配置） -->
   <div class="logo-area">
     <img src="./logo.png" alt="星薫 ほしのかをり" class="logo-img">
   </div>
 
-  <!-- 1. トップ画面 -->
   <div id="introView" class="intro-view">
     <p class="intro-item-name">星薫 処方香</p>
     <h1 class="intro-title">今のあなたを整える香りの処方</h1>
@@ -401,7 +392,6 @@
     <button type="button" class="btn-primary" onclick="startQuiz()">問診をはじめる</button>
   </div>
 
-  <!-- 2. 質問画面 -->
   <div id="quizView" class="quiz-view">
     <div class="progress-header">
       <button type="button" id="backBtn" class="back-btn" onclick="prevQuestion()">← ひとつ戻る</button>
@@ -413,7 +403,6 @@
     <div id="questionContainer" class="question-card"></div>
   </div>
 
-  <!-- 3. 結果画面 -->
   <div id="resultView" class="result-view">
     <div class="result-header">
       <div class="result-label">PRESCRIPTION</div>
@@ -567,6 +556,7 @@
   let currentStep = 0;
   let answers = new Array(questions.length).fill(null);
   let generatedCode = "";
+  let advancingTimer = null;
 
   window.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
@@ -584,18 +574,24 @@
   });
 
   function startQuiz() {
+    if (advancingTimer) {
+      clearTimeout(advancingTimer);
+      advancingTimer = null;
+    }
     document.getElementById("introView").style.display = "none";
+    document.getElementById("resultView").style.display = "none";
     document.getElementById("quizView").style.display = "flex";
     currentStep = 0;
-    answers.fill(null);
+    answers = new Array(questions.length).fill(null);
     renderQuestion();
   }
 
   function renderQuestion() {
     const qData = questions[currentStep];
+    const backBtn = document.getElementById("backBtn");
     document.getElementById("progressText").textContent = `${currentStep + 1} / ${questions.length}`;
     document.getElementById("progressFill").style.width = `${((currentStep + 1) / questions.length) * 100}%`;
-    document.getElementById("backBtn").disabled = (currentStep === 0);
+    backBtn.disabled = (currentStep === 0);
 
     const container = document.getElementById("questionContainer");
     let optionsHtml = qData.options.map((opt, idx) => {
@@ -611,12 +607,17 @@
   }
 
   function selectOption(optionIdx, btnElement) {
+    if (advancingTimer) {
+      clearTimeout(advancingTimer);
+      advancingTimer = null;
+    }
     answers[currentStep] = optionIdx;
     const buttons = document.querySelectorAll(".option-btn");
     buttons.forEach(b => b.classList.remove("selected"));
     btnElement.classList.add("selected");
 
-    setTimeout(() => {
+    advancingTimer = setTimeout(() => {
+      advancingTimer = null;
       if (currentStep < questions.length - 1) {
         currentStep++;
         renderQuestion();
@@ -627,6 +628,10 @@
   }
 
   function prevQuestion() {
+    if (advancingTimer) {
+      clearTimeout(advancingTimer);
+      advancingTimer = null;
+    }
     if (currentStep > 0) {
       currentStep--;
       renderQuestion();
@@ -656,7 +661,6 @@
 
     const sortedIds = Object.keys(counts).map(Number).sort((a, b) => counts[b] - counts[a]);
 
-    // 1. 土台（前半2つ）の選定
     let baseSelected = [];
     for (let id of sortedIds) {
       if (BASE_IDS.includes(id) && !baseSelected.includes(id) && baseSelected.length < 2) {
@@ -673,7 +677,6 @@
     const q10Opt = questions[9].options[answers[9]] || questions[9].options[0];
     const hasOverride = Array.isArray(q10Opt.futurePoolOverride);
 
-    // 2. 未来枠（4つ目）の選定
     let futureAccent = null;
     if (hasOverride) {
       for (let id of q10Opt.futurePoolOverride) {
@@ -697,7 +700,6 @@
       }
     }
 
-    // 3. 現状アクセント（3つ目）の選定
     let currentAccent = null;
     for (let id of sortedIds) {
       if (EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
@@ -707,7 +709,6 @@
       }
     }
 
-    // 4. 空いている枠は土台だけで補完
     if (currentAccent === null) {
       for (let id of sortedIds) {
         if (BASE_IDS.includes(id) && !usedIds.has(id)) {
@@ -797,6 +798,10 @@
   }
 
   function resetQuiz() {
+    if (advancingTimer) {
+      clearTimeout(advancingTimer);
+      advancingTimer = null;
+    }
     window.history.replaceState({}, '', window.location.pathname);
     document.getElementById("resultView").style.display = "none";
     document.getElementById("introView").style.display = "flex";
