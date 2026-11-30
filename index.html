@@ -563,8 +563,8 @@
         { text: "心をひらき、新しい流れや出会いを迎えたい", items: [17, 19, 28, 7], reading: "心を柔らかくひらき、風通しの良いご縁と新しい循環を招き入れる未来のエッセンス" },
         { text: "雑念を手放し、静かな内省と平安を深めたい", items: [21, 23, 24, 12], reading: "深い静寂の中で本質とつながり、揺るぎない平安を育む未来のエッセンス" },
         { text: "軽やかな行動力と、生きる喜びを広げたい", items: [16, 26, 30, 4], reading: "重たさを手放し、風のように軽やかな行動力と生きる喜びを広げる未来のエッセンス" },
-        { text: "どこにも偏らない「中庸」の軸を保ちたい", items: [1, 4, 9, 30], allowBaseAsFuture: true, reading: "光も影も穏やかに調和させ、どこにも偏らない静かな中庸を保つ未来のエッセンス" },
-        { text: "今の歩みを温かく肯定し、内側から満ちる安心感を育てたい", items: [15, 23, 29, 2, 11, 30], reading: "これまでの歩みを優しく抱きしめ、内側から温かく満ちる安心感を育てる未来のエッセンス" }
+        { text: "どこにも偏らない「中庸」の軸を保ちたい", items: [1, 4, 9, 30], futurePoolOverride: [1, 4, 9, 30], reading: "光も影も穏やかに調和させ、どこにも偏らない静かな中庸を保つ未来のエッセンス" },
+        { text: "今の歩みを温かく肯定し、内側から満ちる安心感を育てたい", items: [15, 23, 29, 2, 11, 30], futurePoolOverride: [15, 23, 29, 2, 11, 30], reading: "これまでの歩みを優しく抱きしめ、内側から温かく満ちる安心感を育てる未来のエッセンス" }
       ]
     }
   ];
@@ -661,6 +661,7 @@
 
     const sortedIds = Object.keys(counts).map(Number).sort((a, b) => counts[b] - counts[a]);
 
+    // 1. 土台（前半2つ）の選定
     let baseSelected = [];
     for (let id of sortedIds) {
       if (BASE_IDS.includes(id) && !baseSelected.includes(id) && baseSelected.length < 2) {
@@ -674,23 +675,37 @@
     }
 
     const usedIds = new Set(baseSelected);
+    const q10Opt = questions[9].options[answers[9]];
 
+    // 2. 未来枠（4つ目）の選定
+    let futureAccent = null;
+    if (Array.isArray(q10Opt.futurePoolOverride)) {
+      for (let id of q10Opt.futurePoolOverride) {
+        if (!usedIds.has(id)) {
+          futureAccent = id;
+          usedIds.add(id);
+          break;
+        }
+      }
+      if (futureAccent === null) {
+        futureAccent = q10Opt.futurePoolOverride[0];
+        usedIds.add(futureAccent);
+      }
+    } else {
+      for (let id of q10Opt.items) {
+        if (EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
+          futureAccent = id;
+          usedIds.add(id);
+          break;
+        }
+      }
+    }
+
+    // 3. 現状アクセント（3つ目）の選定
     let currentAccent = null;
     for (let id of sortedIds) {
       if (EXTENDED_IDS.includes(id) && !usedIds.has(id)) {
         currentAccent = id;
-        usedIds.add(id);
-        break;
-      }
-    }
-
-    const q10Opt = questions[9].options[answers[9]];
-    let futureAccent = null;
-    const futurePool = q10Opt.allowBaseAsFuture ? [...BASE_IDS, ...EXTENDED_IDS] : EXTENDED_IDS;
-
-    for (let id of q10Opt.items) {
-      if (futurePool.includes(id) && !usedIds.has(id)) {
-        futureAccent = id;
         usedIds.add(id);
         break;
       }
@@ -706,6 +721,7 @@
       }
     }
 
+    // 4. もし未決定枠が残ったら後半枠から補完
     for (let extId of EXTENDED_IDS) {
       if (currentAccent === null && !usedIds.has(extId)) {
         currentAccent = extId;
