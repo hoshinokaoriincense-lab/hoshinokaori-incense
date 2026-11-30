@@ -676,10 +676,11 @@
 
     const usedIds = new Set(baseSelected);
     const q10Opt = questions[9].options[answers[9]];
+    const hasOverride = Array.isArray(q10Opt.futurePoolOverride);
 
     // 2. 未来枠（4つ目）の選定
     let futureAccent = null;
-    if (Array.isArray(q10Opt.futurePoolOverride)) {
+    if (hasOverride) {
       for (let id of q10Opt.futurePoolOverride) {
         if (!usedIds.has(id)) {
           futureAccent = id;
@@ -721,16 +722,22 @@
       }
     }
 
-    // 4. もし未決定枠が残ったら後半枠から補完
-    for (let extId of EXTENDED_IDS) {
+    // 4. もし未決定枠が残ったら補完（21は除外）
+    const fallbackExtended = EXTENDED_IDS.filter(id => id !== 21);
+    for (let extId of fallbackExtended) {
       if (currentAccent === null && !usedIds.has(extId)) {
         currentAccent = extId;
         usedIds.add(extId);
-      } else if (futureAccent === null && !usedIds.has(extId)) {
+      } else if (!hasOverride && futureAccent === null && !usedIds.has(extId)) {
         futureAccent = extId;
         usedIds.add(extId);
       }
       if (currentAccent !== null && futureAccent !== null) break;
+    }
+
+    if (currentAccent === null) {
+      currentAccent = fallbackExtended.find(id => !usedIds.has(id)) || 13;
+      usedIds.add(currentAccent);
     }
 
     generatedCode = `HK-${formatNum(baseSelected[0])}.${formatNum(baseSelected[1])}-${formatNum(currentAccent)}.${formatNum(futureAccent)}`;
