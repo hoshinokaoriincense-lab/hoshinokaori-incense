@@ -51,13 +51,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 24px 0 32px;
+    margin: 16px 0 24px;
   }
 
-  .logo-svg {
-    width: 150px;
+  .logo-img {
+    width: 160px;
     height: auto;
-    margin-bottom: 8px;
+    display: block;
   }
 
   /* 共通ボタン */
@@ -379,22 +379,9 @@
 <body>
 
 <div class="container">
-  <!-- ロゴ（三日月・四芒星・縦書き星薫） -->
+  <!-- ロゴ（リポジトリ直下に logo.png を配置） -->
   <div class="logo-area">
-    <svg class="logo-svg" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
-      <!-- 四芒星 -->
-      <path d="M56 26 Q56 36 66 36 Q56 36 56 46 Q56 36 46 36 Q56 36 56 26 Z" fill="#6387B5"/>
-      <!-- 三日月 -->
-      <path d="M72 52 A 44 44 0 1 0 112 114 A 36 36 0 1 1 72 52 Z" fill="#6387B5"/>
-      <!-- 縦書きロゴ文字 -->
-      <text x="102" y="64" font-family="'Shippori Mincho', serif" font-size="28" fill="#6387B5" letter-spacing="4">星</text>
-      <text x="102" y="106" font-family="'Shippori Mincho', serif" font-size="28" fill="#6387B5" letter-spacing="4">薫</text>
-      <!-- ふりがな -->
-      <text x="138" y="48" font-family="'Shippori Mincho', serif" font-size="8.5" fill="#6387B5" writing-mode="tb" letter-spacing="2">ほしのかをり</text>
-      <!-- サブタイトル -->
-      <text x="100" y="142" font-family="'Noto Sans JP', sans-serif" font-size="9.5" fill="#6387B5" text-anchor="middle" letter-spacing="4">CEREMONY</text>
-      <text x="100" y="156" font-family="'Noto Sans JP', sans-serif" font-size="9.5" fill="#6387B5" text-anchor="middle" letter-spacing="4">INCENSE</text>
-    </svg>
+    <img src="./logo.png" alt="星薫 ほしのかをり" class="logo-img">
   </div>
 
   <!-- 1. トップ画面 -->
