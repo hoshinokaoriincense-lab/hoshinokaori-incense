@@ -303,18 +303,36 @@
 
   .code-value {
     font-family: 'Shippori Mincho', serif;
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
     color: var(--primary);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     user-select: all;
+    word-break: break-all;
   }
 
   .code-note {
     font-size: 11px;
     color: var(--text-sub);
-    line-height: 1.6;
+    line-height: 1.65;
+  }
+
+  .reading-link-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+    font-size: 11.5px;
+    color: var(--text-sub);
+    line-height: 1.7;
+  }
+
+  .reading-link-row a {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--primary);
+    text-decoration: underline;
   }
 
   .action-group {
@@ -385,7 +403,7 @@
       これからのあなたを支える天然植物の処方を<br>
       導き出します。
     </p>
-    <button type="button" class="btn-primary" onclick="startQuiz()">問診をはじめる</button>
+    <button type="button" class="btn-primary" onclick="startQuiz()">十の問いをはじめる</button>
   </div>
 
   <div id="quizView" class="quiz-view">
@@ -416,21 +434,26 @@
     </div>
 
     <div class="code-box">
-      <div class="code-caption">あなたの調合コード</div>
-      <div id="recipeCodeDisplay" class="code-value">HK-00.00-00.00</div>
+      <div class="code-caption">あなたの調合コード（読み解き復元コード付き）</div>
+      <div id="recipeCodeDisplay" class="code-value">HK-00.00-00.00-R0000000000</div>
       <div class="code-note">
         ※植物名は先入観なく香りを感じていただくため伏せております。<br>
-        ※あとからご購入される場合は、この画面をスクリーンショット保存するか、下のボタンでLINEにメモしておくと便利です。
+        ※コピーしたコードはそのままSTORESの備考欄にお貼りください。
+      </div>
+      <div class="reading-link-row">
+        読み解き結果は、お香が届いたあとも読み解きページからいつでも再確認できます。<br>
+        発送完了メールやInstagramのハイライトからもアクセスできます。<br>
+        <a id="readingPageLink" href="./reading.html">読み解きページを開く ▷</a>
       </div>
     </div>
 
     <div class="action-group">
       <button type="button" class="btn-primary" onclick="copyAndGoStores()">コードをコピーして申し込む（STORES）</button>
-      <button type="button" class="btn-outline" onclick="saveToLine()">診断結果を自分のLINEにメモする</button>
+      <button type="button" class="btn-outline" onclick="saveToLine()">読み解き結果を自分のLINEにメモする</button>
     </div>
 
     <p class="sns-notice">
-      ※診断結果および実際の調合風景は、お名前や個人情報が特定されない形で、星薰のInstagram（リール動画・投稿）やnote等にてご紹介させていただく場合があります。あらかじめご了承ください（掲載を控えたい場合は、ご購入時の備考欄にてお知らせください）。
+      ※読み解き結果および実際の調合風景は、お名前や個人情報が特定されない形で、星薰のInstagram（リール動画・投稿）やnote等にてご紹介させていただく場合があります。あらかじめご了承ください（掲載を控えたい場合は、ご購入時の備考欄にてお知らせください）。
     </p>
 
     <button type="button" class="retry-link" onclick="resetQuiz()">最初からやり直す</button>
@@ -551,21 +574,61 @@
 
   let currentStep = 0;
   let answers = new Array(questions.length).fill(null);
-  let generatedCode = "";
+  let generatedFullCode = "";
   let advancingTimer = null;
+
+  function buildReadingsFromAnswers(ansList) {
+    let readings = [];
+    for (let i = 0; i < 9; i++) {
+      const optIdx = ansList[i];
+      if (optIdx !== null && optIdx !== undefined && questions[i].options[optIdx]) {
+        const opt = questions[i].options[optIdx];
+        if (opt.items && opt.items.length > 0) {
+          readings.push(opt.reading);
+        }
+      }
+    }
+    const q10Opt = questions[9].options[ansList[9]] || questions[9].options[0];
+    const pickedReadings = readings.slice(0, 2).join("と、");
+    const baseText = pickedReadings
+      ? `今のあなたには、${pickedReadings}が最も求められています。日々の揺らぎを優しく整え、本来の静けさへと立ち返るための土台を調合します。`
+      : `今のあなたには、穏やかな静けさと調和をそのまま保ち、内側の土台を健やかに整える処方が合っています。`;
+    const futureText = q10Opt.reading + "を添えて仕上げます。";
+    return { baseText, futureText };
+  }
+
+  function showResultScreen(fullCode, baseText, futureText) {
+    generatedFullCode = fullCode;
+    document.getElementById("introView").style.display = "none";
+    document.getElementById("quizView").style.display = "none";
+    document.getElementById("resultView").style.display = "block";
+    document.getElementById("recipeCodeDisplay").textContent = fullCode;
+    document.getElementById("baseReading").textContent = baseText;
+    document.getElementById("futureReading").textContent = futureText;
+    document.getElementById("readingPageLink").href = `./reading.html?c=${encodeURIComponent(fullCode)}`;
+  }
 
   window.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
     const savedCode = params.get("code");
+    if (savedCode) {
+      const normalized = savedCode.trim().toUpperCase();
+      const match = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R(\d{10})$/);
+      if (match) {
+        const digits = match[2].split("").map(Number);
+        const valid = digits.every((d, i) => d >= 0 && d < questions[i].options.length);
+        if (valid) {
+          const { baseText, futureText } = buildReadingsFromAnswers(digits);
+          showResultScreen(`${match[1]}-R${digits.join("")}`, baseText, futureText);
+          return;
+        }
+      }
+    }
+
     const savedB = params.get("b");
     const savedF = params.get("f");
     if (savedCode && savedB && savedF) {
-      generatedCode = savedCode;
-      document.getElementById("introView").style.display = "none";
-      document.getElementById("resultView").style.display = "block";
-      document.getElementById("recipeCodeDisplay").textContent = savedCode;
-      document.getElementById("baseReading").textContent = decodeURIComponent(savedB);
-      document.getElementById("futureReading").textContent = decodeURIComponent(savedF);
+      showResultScreen(savedCode, decodeURIComponent(savedB), decodeURIComponent(savedF));
     }
   });
 
@@ -640,14 +703,12 @@
 
   function calculateResult() {
     const counts = {};
-    let readings = [];
 
     for (let i = 0; i < 9; i++) {
       const optIdx = answers[i];
       if (optIdx !== null) {
         const opt = questions[i].options[optIdx];
         if (opt.items && opt.items.length > 0) {
-          readings.push(opt.reading);
           opt.items.forEach(id => {
             counts[id] = (counts[id] || 0) + 1;
           });
@@ -743,22 +804,16 @@
       }
     }
 
-    generatedCode = `HK-${formatNum(baseSelected[0])}.${formatNum(baseSelected[1])}-${formatNum(currentAccent)}.${formatNum(futureAccent)}`;
+    const baseCode = `HK-${formatNum(baseSelected[0])}.${formatNum(baseSelected[1])}-${formatNum(currentAccent)}.${formatNum(futureAccent)}`;
+    const normalizedAnswers = answers.map(idx => (idx !== null && idx !== undefined ? idx : 0));
+    const fullCode = `${baseCode}-R${normalizedAnswers.join("")}`;
 
-    const pickedReadings = readings.slice(0, 2).join("と、");
-    const baseText = pickedReadings
-      ? `今のあなたには、${pickedReadings}が最も求められています。日々の揺らぎを優しく整え、本来の静けさへと立ち返るための土台を調合します。`
-      : `今のあなたには、穏やかな静けさと調和をそのまま保ち、内側の土台を健やかに整える処方が合っています。`;
-    const futureText = q10Opt.reading + "を添えて仕上げます。";
+    const { baseText, futureText } = buildReadingsFromAnswers(normalizedAnswers);
 
-    const newUrl = `${window.location.pathname}?code=${encodeURIComponent(generatedCode)}&b=${encodeURIComponent(baseText)}&f=${encodeURIComponent(futureText)}`;
+    const newUrl = `${window.location.pathname}?code=${encodeURIComponent(fullCode)}`;
     window.history.replaceState({}, '', newUrl);
 
-    document.getElementById("quizView").style.display = "none";
-    document.getElementById("resultView").style.display = "block";
-    document.getElementById("recipeCodeDisplay").textContent = generatedCode;
-    document.getElementById("baseReading").textContent = baseText;
-    document.getElementById("futureReading").textContent = futureText;
+    showResultScreen(fullCode, baseText, futureText);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -773,8 +828,8 @@
 
   function copyAndGoStores() {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(generatedCode).then(() => {
-        showToast(`調合コード（${generatedCode}）をコピーしました`);
+      navigator.clipboard.writeText(generatedFullCode).then(() => {
+        showToast("コードをコピーしました");
         setTimeout(() => {
           window.open(STORES_URL, "_blank");
         }, 900);
@@ -788,7 +843,7 @@
 
   function saveToLine() {
     const shareUrl = window.location.href;
-    const message = `【星薰 調合処方メモ】\n調合コード：${generatedCode}\n\n▼診断結果を見返す\n${shareUrl}\n\n▼お申し込みはこちら（STORES）\n${STORES_URL}`;
+    const message = `【星薰 調合処方メモ】\n調合コード：${generatedFullCode}\n\n▼読み解き結果を見返す\n${shareUrl}\n\n▼お申し込みはこちら（STORES）\n${STORES_URL}`;
     const lineUrl = `https://line.me/R/msg/text/?${encodeURIComponent(message)}`;
     window.open(lineUrl, "_blank");
   }
