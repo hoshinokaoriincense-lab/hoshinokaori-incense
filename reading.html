@@ -248,6 +248,10 @@
     padding: 15px 18px;
     text-decoration: none;
     transition: all 0.2s ease;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
   }
 
   .nav-card:hover {
@@ -267,6 +271,49 @@
     font-size: 12px;
     color: var(--text-sub);
     line-height: 1.5;
+  }
+
+  .share-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .share-pill {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .share-pill:hover {
+    background-color: var(--border-color);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(44, 53, 64, 0.92);
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 24px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
   }
 </style>
 </head>
@@ -331,13 +378,19 @@
         <div class="nav-card-desc">季節や心身の変化に合わせて、10の問いから今の処方を導き出します。</div>
       </a>
 
-      <a href="https://www.instagram.com/hoshinokaori_incense/" target="_blank" rel="noopener" class="nav-card">
-        <div class="nav-card-title">Instagram（@hoshinokaori_incense） ▷</div>
-        <div class="nav-card-desc">お香づくりの風景や、植物の働きについての記録をお届けしています。</div>
-      </a>
+      <div class="nav-card" style="cursor: default;">
+        <div class="nav-card-title">大切な人にもこの十の問いを教える</div>
+        <div class="nav-card-desc">今の心身に合う香りの処方を導き出す10の問いを、ご友人やご家族にもお届けできます。</div>
+        <div class="share-actions">
+          <button type="button" class="share-pill" onclick="shareQuizToLine()">LINEで送る</button>
+          <button type="button" class="share-pill" onclick="copyQuizUrl()">URLをコピー</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
+
+<div id="toast" class="toast"></div>
 
 <script>
   const questions = [
@@ -433,6 +486,35 @@
       ]
     }
   ];
+
+  function getQuizUrl() {
+    return new URL("./index.html", window.location.href).href;
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3000);
+  }
+
+  function shareQuizToLine() {
+    const quizUrl = getQuizUrl();
+    const message = `今の心身に合う天然植物のお香を導き出す「星薰 処方香」の十の問いです。よければ試してみてください。\n\n▼十の問いはこちら\n${quizUrl}`;
+    const lineUrl = `https://line.me/R/msg/text/?${encodeURIComponent(message)}`;
+    window.open(lineUrl, "_blank");
+  }
+
+  function copyQuizUrl() {
+    const quizUrl = getQuizUrl();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(quizUrl).then(() => {
+        showToast("十の問いのURLをコピーしました");
+      }).catch(() => {});
+    }
+  }
 
   function renderFromCode(rawCode) {
     const normalized = rawCode.trim().toUpperCase();
