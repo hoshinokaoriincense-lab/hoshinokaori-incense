@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>星薰 処方香 | 処方の読み解き</title>
+<title>調律香 | 調律の読み解き</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
@@ -321,12 +321,12 @@
 
 <div class="container">
   <div class="logo-area">
-    <img src="./logo.png" alt="星薰 ほしのかをり" class="logo-img">
+    <img src="./logo.png" alt="星の薰り" class="logo-img">
   </div>
 
   <div class="page-header">
-    <p class="page-sub">星薰 処方香</p>
-    <h1 class="page-title">処方の読み解き</h1>
+    <p class="page-sub">調律香</p>
+    <h1 class="page-title">調律の読み解き</h1>
     <p class="page-desc">
       お手元の調合コードをご入力いただくと、<br>
       そのお香に込めた働きを見返すことができます。
@@ -366,7 +366,7 @@
   </div>
 
   <div class="nav-section">
-    <div class="nav-heading">星薰のご案内</div>
+    <div class="nav-heading">星の薰りのご案内</div>
     <div class="nav-links">
       <a href="https://hoshinokaori.stores.jp/" target="_blank" rel="noopener" class="nav-card">
         <div class="nav-card-title">ほかのお香にも触れてみる（STORES） ▷</div>
@@ -375,12 +375,12 @@
 
       <a href="./index.html" class="nav-card">
         <div class="nav-card-title">また今の感覚で試してみる ▷</div>
-        <div class="nav-card-desc">季節や心身の変化に合わせて、10の問いから今の処方を導き出します。</div>
+        <div class="nav-card-desc">季節や心身の変化に合わせて、10の問いから今の調律を導き出します。</div>
       </a>
 
       <div class="nav-card" style="cursor: default;">
         <div class="nav-card-title">大切な人にもこの十の問いを教える</div>
-        <div class="nav-card-desc">今の心身に合う香りの処方を導き出す10の問いを、ご友人やご家族にもお届けできます。</div>
+        <div class="nav-card-desc">今の心身に合う香りの調律を導き出す10の問いを、ご友人やご家族にもお届けできます。</div>
         <div class="share-actions">
           <button type="button" class="share-pill" onclick="shareQuizToLine()">LINEで送る</button>
           <button type="button" class="share-pill" onclick="copyQuizUrl()">URLをコピー</button>
@@ -502,7 +502,7 @@
 
   function shareQuizToLine() {
     const quizUrl = getQuizUrl();
-    const message = `今の心身に合う天然植物のお香を導き出す「星薰 処方香」の十の問いです。よければ試してみてください。\n\n▼十の問いはこちら\n${quizUrl}`;
+    const message = `今の心身に合う天然植物のお香を導き出す「調律香」の十の問いです。よければ試してみてください。\n\n▼十の問いはこちら\n${quizUrl}`;
     const lineUrl = `https://line.me/R/msg/text/?${encodeURIComponent(message)}`;
     window.open(lineUrl, "_blank");
   }
@@ -549,7 +549,7 @@
     const pickedReadings = readings.slice(0, 2).join("と、");
     const baseText = pickedReadings
       ? `今のあなたには、${pickedReadings}が最も求められています。日々の揺らぎを優しく整え、本来の静けさへと立ち返るための土台を調合します。`
-      : `今のあなたには、穏やかな静けさと調和をそのまま保ち、内側の土台を健やかに整える処方が合っています。`;
+      : `今のあなたには、穏やかな静けさと調和をそのまま保ち、内側の土台を健やかに整える調律が合っています。`;
     const futureText = q10Opt.reading + "を添えて仕上げます。";
 
     const cleanFullCode = `${match[1]}-R${digits.join("")}`;
