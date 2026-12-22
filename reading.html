@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>調律香 | 調律の読み解き</title>
+<title>調律香 | 読み解き</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
     font-family: 'Noto Sans JP', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
-    line-height: 1.7;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
     display: flex;
@@ -41,7 +41,6 @@
     width: 100%;
     max-width: 480px;
     padding: 16px 20px 48px;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
@@ -60,32 +59,24 @@
     display: block;
   }
 
-  .page-header {
+  .header {
     text-align: center;
     margin-bottom: 24px;
   }
 
-  .page-sub {
+  .label {
     font-family: 'Shippori Mincho', serif;
-    font-size: 13px;
-    letter-spacing: 0.16em;
+    font-size: 12px;
+    letter-spacing: 0.2em;
     color: var(--primary);
     margin-bottom: 6px;
   }
 
-  .page-title {
+  .title {
     font-family: 'Shippori Mincho', serif;
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: 0.12em;
-    color: var(--text-main);
-    margin-bottom: 12px;
-  }
-
-  .page-desc {
-    font-size: 13px;
-    color: var(--text-sub);
-    line-height: 1.8;
+    letter-spacing: 0.1em;
   }
 
   .input-card {
@@ -97,30 +88,23 @@
   }
 
   .input-label {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 13px;
-    color: var(--primary);
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
     display: block;
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-bottom: 8px;
   }
 
   .code-input {
     width: 100%;
-    padding: 13px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    font-size: 14px;
-    font-family: monospace;
-    letter-spacing: 0.06em;
+    padding: 12px 14px;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    letter-spacing: 0.05em;
     color: var(--text-main);
     background-color: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
     margin-bottom: 12px;
-  }
-
-  .code-input:focus {
-    outline: none;
-    border-color: var(--primary);
   }
 
   .btn-primary {
@@ -128,70 +112,59 @@
     color: #FFFFFF;
     border: none;
     border-radius: 30px;
-    padding: 14px 28px;
+    padding: 14px 24px;
     font-family: 'Shippori Mincho', serif;
     font-size: 15px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     cursor: pointer;
     width: 100%;
-    transition: background-color 0.25s ease;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
   }
 
   .btn-primary:hover {
     background-color: var(--primary-hover);
   }
 
-  .error-msg {
+  .error-text {
     display: none;
-    font-size: 12px;
-    color: #B55454;
+    font-size: 12.5px;
+    color: #9A4A4A;
     margin-top: 10px;
     line-height: 1.6;
   }
 
-  .reading-result {
+  .result-area {
     display: none;
-    animation: fadeIn 0.45s ease;
-    margin-bottom: 32px;
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .active-code-banner {
+  .code-box {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--primary);
+    border-radius: 14px;
+    padding: 18px;
     text-align: center;
     margin-bottom: 18px;
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    background-color: #FFFFFF;
   }
 
-  .active-code-caption {
-    font-size: 11px;
+  .code-caption {
+    font-size: 12px;
     color: var(--text-sub);
-    margin-bottom: 2px;
+    margin-bottom: 4px;
   }
 
-  .active-code-text {
+  .code-value {
     font-family: 'Shippori Mincho', serif;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
+    letter-spacing: 0.06em;
     color: var(--primary);
-    letter-spacing: 0.08em;
     word-break: break-all;
   }
 
-  .result-box {
+  .box {
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: 14px;
-    padding: 22px 20px;
+    padding: 20px;
     margin-bottom: 16px;
   }
 
@@ -211,374 +184,228 @@
     line-height: 1.85;
   }
 
-  .concept-note {
-    font-size: 12px;
+  .note {
+    font-size: 11.5px;
     color: var(--text-sub);
     line-height: 1.75;
-    text-align: center;
-    padding: 8px 6px;
-  }
-
-  .nav-section {
-    margin-top: auto;
-    padding-top: 28px;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .nav-heading {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 14px;
-    color: var(--text-sub);
-    text-align: center;
-    letter-spacing: 0.12em;
-    margin-bottom: 16px;
-  }
-
-  .nav-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .nav-card {
-    display: block;
-    background-color: #FFFFFF;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 15px 18px;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    text-align: left;
-    width: 100%;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  .nav-card:hover {
-    border-color: var(--primary);
-    background-color: var(--surface-color);
-  }
-
-  .nav-card-title {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 15px;
-    color: var(--primary);
-    letter-spacing: 0.08em;
-    margin-bottom: 3px;
-  }
-
-  .nav-card-desc {
-    font-size: 12px;
-    color: var(--text-sub);
-    line-height: 1.5;
-  }
-
-  .share-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .share-pill {
-    background-color: var(--primary-light);
-    color: var(--primary);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 6px 14px;
-    font-size: 12px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  .share-pill:hover {
-    background-color: var(--border-color);
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgba(44, 53, 64, 0.92);
-    color: #FFFFFF;
-    padding: 12px 20px;
-    border-radius: 24px;
-    font-size: 13px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    z-index: 100;
-    white-space: nowrap;
-  }
-
-  .toast.show {
-    opacity: 1;
+    margin-top: 20px;
   }
 </style>
 </head>
 <body>
-
 <div class="container">
   <div class="logo-area">
     <img src="./logo.png" alt="星の薰り" class="logo-img">
   </div>
 
-  <div class="page-header">
-    <p class="page-sub">調律香</p>
-    <h1 class="page-title">調律の読み解き</h1>
-    <p class="page-desc">
-      お手元の調合コードをご入力いただくと、<br>
-      そのお香に込めた働きを見返すことができます。
-    </p>
+  <div class="header">
+    <div class="label">READING</div>
+    <h1 class="title">調律香 読み解き</h1>
   </div>
 
   <div class="input-card">
-    <label for="codeInput" class="input-label">調合コード（-Rからはじまる番号付き）</label>
-    <input type="text" id="codeInput" class="code-input" placeholder="HK-00.00-00.00-R0000000000">
-    <button type="button" class="btn-primary" onclick="decodeAndShow()">読み解きを表示する</button>
-    <p id="errorMsg" class="error-msg">
-      コードの形式を確認してください。<br>
-      「HK-00.00-00.00-R0000000000」のように、末尾にRと10桁の数字が含まれるコードをご入力ください。
-    </p>
+    <label for="codeInput" class="input-label">発送メールまたは診断画面のコード（例：HK-01.09-21.14-R1Z4K）</label>
+    <input id="codeInput" type="text" class="code-input" placeholder="HK-00.00-00.00-R0">
+    <button type="button" class="btn-primary" onclick="restoreFromInput()">読み解きを表示する</button>
+    <p id="errorText" class="error-text">コードの形式を確認してください。短縮コード（-R〜）または旧10桁コードに対応しています。</p>
   </div>
 
-  <div id="readingResult" class="reading-result">
-    <div class="active-code-banner">
-      <div class="active-code-caption">ご指定の調合コード</div>
-      <div id="shownCode" class="active-code-text"></div>
+  <div id="resultArea" class="result-area">
+    <div class="code-box">
+      <div class="code-caption">復元された調合コード</div>
+      <div id="codeDisplay" class="code-value"></div>
     </div>
 
-    <div class="result-box">
+    <div class="box">
       <div class="box-heading">今のあなたを整える土台の働き</div>
-      <p id="baseReading" class="box-text"></p>
+      <p id="baseText" class="box-text"></p>
     </div>
 
-    <div class="result-box">
+    <div class="box">
       <div class="box-heading">これから取り入れる未来の種</div>
-      <p id="futureReading" class="box-text"></p>
-    </div>
-
-    <p class="concept-note">
-      植物の名は、あえて伏せております。<br>
-      立ち昇る煙と香りの変化を、どうぞ静かにお楽しみください。
-    </p>
-  </div>
-
-  <div class="nav-section">
-    <div class="nav-heading">星の薰りのご案内</div>
-    <div class="nav-links">
-      <a href="https://hoshinokaori.stores.jp/" target="_blank" rel="noopener" class="nav-card">
-        <div class="nav-card-title">ほかのお香にも触れてみる（STORES） ▷</div>
-        <div class="nav-card-desc">定番の香り「中庸」「瞑想」「御守」など、日々を整える天然植物のお香をご覧いただけます。</div>
-      </a>
-
-      <a href="./index.html" class="nav-card">
-        <div class="nav-card-title">また今の感覚で試してみる ▷</div>
-        <div class="nav-card-desc">季節や心身の変化に合わせて、10の問いから今の調律を導き出します。</div>
-      </a>
-
-      <div class="nav-card" style="cursor: default;">
-        <div class="nav-card-title">大切な人にもこの十の問いを教える</div>
-        <div class="nav-card-desc">今の心身に合う香りの調律を導き出す10の問いを、ご友人やご家族にもお届けできます。</div>
-        <div class="share-actions">
-          <button type="button" class="share-pill" onclick="shareQuizToLine()">LINEで送る</button>
-          <button type="button" class="share-pill" onclick="copyQuizUrl()">URLをコピー</button>
-        </div>
-      </div>
+      <p id="futureText" class="box-text"></p>
     </div>
   </div>
+
+  <p class="note">
+    植物名は先入観なく香りを感じていただくため伏せております。立ち昇る煙と香りの変化を静かにお受け取りください。
+  </p>
 </div>
 
-<div id="toast" class="toast"></div>
-
 <script>
-  const questions = [
-    {
-      options: [
-        { items: [9, 21, 6, 23], reading: "思考の渦を静かに鎮め、頭と心の余白を取り戻す働き" },
-        { items: [4, 29, 1], reading: "滞った感覚を爽やかに払い、意識を澄み渡らせる働き" },
-        { items: [8, 10, 4], reading: "霧が晴れるように意識を覚醒させ、輪郭を明確にする働き" },
-        { items: [8, 10, 12, 6], reading: "散漫になった意識を自分の中心へと静かに集める働き" },
-        { items: [1, 30], reading: "現在の澄んだ静けさをそのまま穏やかに保つ働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [2, 13, 29], reading: "張り詰めた神経を優しく緩め、ありのままの自分を受け入れる働き" },
-        { items: [3, 19, 11], reading: "熱を帯びた感情を深く鎮め、穏やかな慈しみへと溶かす働き" },
-        { items: [13, 29, 1], reading: "冷えた心を内側から温め、静かな安心感とつながりで包み込む働き" },
-        { items: [15, 11, 7, 1], reading: "重く沈んだ気分を軽やかに引き上げ、心を明るく照らす働き" },
-        { items: [9, 30], reading: "今の穏やかな心の凪を美しく維持する働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [10, 17, 24], reading: "閉じた感覚をひらき、深い呼吸と生命の巡りを促す働き" },
-        { items: [29, 13, 17], reading: "無意識の緊張を解きほぐし、身体の奥から力を抜く働き" },
-        { items: [9, 21, 30], reading: "浮き上がった意識を大地へと降ろし、揺るぎない軸を定める働き" },
-        { items: [18, 4, 26], reading: "内側の滞りを温めて動かし、自然な巡りを呼び覚ます働き" },
-        { items: [23, 1], reading: "本来の自然な呼吸と身体の調和をそのまま支える働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [14, 8, 28, 26], reading: "迷いのブレーキを外し、自然な一歩を後押しする働き" },
-        { items: [16, 29, 11], reading: "過剰な勢いを落ち着かせ、本来のリズムへと調律する働き" },
-        { items: [18, 17, 12, 15], reading: "生命の火を静かに灯し、内側から氣力を補う働き" },
-        { items: [20, 8, 23], reading: "外側のノイズから自分を守り、清らかな境界線を保つ働き" },
-        { items: [1, 30], reading: "今の健やかなエネルギー循環をそのまま安定させる働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [28, 3], reading: "役割を終えた古い感情を優しく手放し、心を解放する働き" },
-        { items: [3, 2], reading: "固くなった心を解きほぐし、深い受容と癒しをもたらす働き" },
-        { items: [3, 24, 5], reading: "握りしめた執着を緩め、視界を自由にする働き" },
-        { items: [5, 17, 7], reading: "奥に押し込めた本音を静かに受け止め、自然に昇華させる働き" },
-        { items: [30, 4], reading: "今の風通しの良い心の状態をそのまま保つ働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [4, 20, 6], reading: "場の澱みを清らかに払い、澄んだ空気へと一新する働き" },
-        { items: [20, 28, 2, 27], reading: "自分だけの聖域をしっかりと守り、安心感を築く働き" },
-        { items: [12, 21, 9], reading: "喧騒から離れ、静寂の中で自分と深く向き合う空間をつくる働き" },
-        { items: [23, 30, 13], reading: "心がほっと緩む、温かく穏やかな居場所を整える働き" },
-        { items: [1, 9], reading: "今の心地よい空間の調和をそのまま育む働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [20, 21, 5], reading: "表面の迷いを払い、心の奥にある真実の声を浮かび上がらせる働き" },
-        { items: [16, 10, 12, 24], reading: "眠っていた五感を研ぎ澄まし、微細な変化を感じ取る働き" },
-        { items: [16, 13, 27], reading: "霧の中の道を照らし、自分の意志で選ぶ力を支える働き" },
-        { items: [7, 2, 5], reading: "受け取る器を広げ、直感やインスピレーションを招き入れる働き" },
-        { items: [11, 9], reading: "今の澄んだ直感力をそのまま真っ直ぐに保つ働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [9, 21, 23, 29], reading: "高ぶった神経を穏やかに鎮め、深い静寂へと誘う働き" },
-        { items: [20, 23, 2], reading: "無意識の緊張を和らげ、守られた安心感の中で休ませる働き" },
-        { items: [4, 8, 26], reading: "重たさを払い、新しい朝を軽やかに迎える活力を与える働き" },
-        { items: [13, 17, 12], reading: "短い時間でも深く力を抜き、心身を芯から緩める働き" },
-        { items: [1, 30], reading: "今の健やかな休息のリズムをそのまま維持する働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [14, 27, 11], reading: "内なる強さを思い出し、自分を信じる力を呼び覚ます働き" },
-        { items: [5, 8, 20], reading: "外側へ向いていた意識を自分へと戻し、自己肯定感を高める働き" },
-        { items: [9, 21, 18], reading: "揺らぎを静かに収め、本来の中心軸へと立ち返らせる働き" },
-        { items: [2, 3, 5], reading: "厳しさを手放し、今の自分を丸ごと受け入れる温かさをもたらす働き" },
-        { items: [24, 30], reading: "今の静かな自己信頼をそのまま深く根付かせる働き" }
-      ]
-    },
-    {
-      options: [
-        { items: [14, 27, 18], reading: "迷いを断ち切り、内なる情熱と確かな意志を持って新しい扉を拓く未来のエッセンス" },
-        { items: [19, 3, 17], reading: "心を柔らかくひらき、風通しの良いご縁と新しい循環を招き入れる未来のエッセンス" },
-        { items: [9, 6, 24], reading: "深い静寂の中で本質とつながり、揺るぎない平安を育む未来のエッセンス" },
-        { items: [26, 7, 16], reading: "重たさを手放し、風のように軽やかな行動力と生きる喜びを広げる未来のエッセンス" },
-        { items: [1, 30], reading: "光も影も穏やかに調和させ、どこにも偏らない静かな中庸を保つ未来のエッセンス" },
-        { items: [30, 2, 23], reading: "これまでの歩みを優しく抱きしめ、内側から温かく満ちる安心感を育てる未来のエッセンス" }
-      ]
-    }
+  const QUESTION_OPTIONS = [
+    [
+      { items: [9, 21, 6, 23], reading: "思考の渦を静かに鎮め、頭と心の余白を取り戻す働き" },
+      { items: [4, 29, 1], reading: "滞った感覚を爽やかに払い、意識を澄み渡らせる働き" },
+      { items: [8, 10, 4], reading: "霧が晴れるように意識を覚醒させ、輪郭を明確にする働き" },
+      { items: [8, 10, 12, 6], reading: "散漫になった意識を自分の中心へと静かに集める働き" },
+      { items: [1, 30], reading: "現在の澄んだ静けさをそのまま穏やかに保つ働き" }
+    ],
+    [
+      { items: [2, 13, 29], reading: "張り詰めた神経を優しく緩め、ありのままの自分を受け入れる働き" },
+      { items: [3, 19, 11], reading: "熱を帯びた感情を深く鎮め、穏やかな慈しみへと溶かす働き" },
+      { items: [13, 29, 1], reading: "冷えた心を内側から温め、静かな安心感とつながりで包み込む働き" },
+      { items: [15, 11, 7, 1], reading: "重く沈んだ気分を軽やかに引き上げ、心を明るく照らす働き" },
+      { items: [9, 30], reading: "今の穏やかな心の凪を美しく維持する働き" }
+    ],
+    [
+      { items: [10, 17, 24], reading: "閉じた感覚をひらき、深い呼吸と生命の巡りを促す働き" },
+      { items: [29, 13, 17], reading: "無意識の緊張を解きほぐし、身体の奥から力を抜く働き" },
+      { items: [9, 21, 30], reading: "浮き上がった意識を大地へと降ろし、揺るぎない軸を定める働き" },
+      { items: [18, 4, 26], reading: "内側の滞りを温めて動かし、自然な巡りを呼び覚ます働き" },
+      { items: [23, 1], reading: "本来の自然な呼吸と身体の調和をそのまま支える働き" }
+    ],
+    [
+      { items: [14, 8, 28, 26], reading: "迷いのブレーキを外し、自然な一歩を後押しする働き" },
+      { items: [16, 29, 11], reading: "過剰な勢いを落ち着かせ、本来のリズムへと調律する働き" },
+      { items: [18, 17, 12, 15], reading: "生命の火を静かに灯し、内側から氣力を補う働き" },
+      { items: [20, 8, 23], reading: "外側のノイズから自分を守り、清らかな境界線を保つ働き" },
+      { items: [1, 30], reading: "今の健やかなエネルギー循環をそのまま安定させる働き" }
+    ],
+    [
+      { items: [28, 3], reading: "役割を終えた古い感情を優しく手放し、心を解放する働き" },
+      { items: [3, 2], reading: "固くなった心を解きほぐし、深い受容と癒しをもたらす働き" },
+      { items: [3, 24, 5], reading: "握りしめた執着を緩め、視界を自由にする働き" },
+      { items: [5, 17, 7], reading: "奥に押し込めた本音を静かに受け止め、自然に昇華させる働き" },
+      { items: [30, 4], reading: "今の風通しの良い心の状態をそのまま保つ働き" }
+    ],
+    [
+      { items: [4, 20, 6], reading: "場の澱みを清らかに払い、澄んだ空気へと一新する働き" },
+      { items: [20, 28, 2, 27], reading: "自分だけの聖域をしっかりと守り、安心感を築く働き" },
+      { items: [12, 21, 9], reading: "喧騒から離れ、静寂の中で自分と深く向き合う空間をつくる働き" },
+      { items: [23, 30, 13], reading: "心がほっと緩む、温かく穏やかな居場所を整える働き" },
+      { items: [1, 9], reading: "今の心地よい空間の調和をそのまま育む働き" }
+    ],
+    [
+      { items: [20, 21, 5], reading: "表面の迷いを払い、心の奥にある真実の声を浮かび上がらせる働き" },
+      { items: [16, 10, 12, 24], reading: "眠っていた五感を研ぎ澄まし、微細な変化を感じ取る働き" },
+      { items: [16, 13, 27], reading: "霧の中の道を照らし、自分の意志で選ぶ力を支える働き" },
+      { items: [7, 2, 5], reading: "受け取る器を広げ、直感やインスピレーションを招き入れる働き" },
+      { items: [11, 9], reading: "今の澄んだ直感力をそのまま真っ直ぐに保つ働き" }
+    ],
+    [
+      { items: [9, 21, 23, 29], reading: "高ぶった神経を穏やかに鎮め、深い静寂へと誘う働き" },
+      { items: [20, 23, 2], reading: "無意識の緊張を和らげ、守られた安心感の中で休ませる働き" },
+      { items: [4, 8, 26], reading: "重たさを払い、新しい朝を軽やかに迎える活力を与える働き" },
+      { items: [13, 17, 12], reading: "短い時間でも深く力を抜き、心身を芯から緩める働き" },
+      { items: [1, 30], reading: "今の健やかな休息のリズムをそのまま維持する働き" }
+    ],
+    [
+      { items: [14, 27, 11], reading: "内なる強さを思い出し、自分を信じる力を呼び覚ます働き" },
+      { items: [5, 8, 20], reading: "外側へ向いていた意識を自分へと戻し、自己肯定感を高める働き" },
+      { items: [9, 21, 18], reading: "揺らぎを静かに収め、本来の中心軸へと立ち返らせる働き" },
+      { items: [2, 3, 5], reading: "厳しさを手放し、今の自分を丸ごと受け入れる温かさをもたらす働き" },
+      { items: [24, 30], reading: "今の静かな自己信頼をそのまま深く根付かせる働き" }
+    ],
+    [
+      { items: [14, 27, 18], reading: "迷いを断ち切り、内なる情熱と確かな意志を持って新しい扉を拓く未来のエッセンス" },
+      { items: [19, 3, 17], reading: "心を柔らかくひらき、風通しの良いご縁と新しい循環を招き入れる未来のエッセンス" },
+      { items: [9, 6, 24], reading: "深い静寂の中で本質とつながり、揺るぎない平安を育む未来のエッセンス" },
+      { items: [26, 7, 16], reading: "重たさを手放し、風のように軽やかな行動力と生きる喜びを広げる未来のエッセンス" },
+      { items: [1, 30], reading: "光も影も穏やかに調和させ、どこにも偏らない静かな中庸を保つ未来のエッセンス" },
+      { items: [30, 2, 23], reading: "これまでの歩みを優しく抱きしめ、内側から温かく満ちる安心感を育てる未来のエッセンス" }
+    ]
   ];
 
-  function getQuizUrl() {
-    return new URL("./index.html", window.location.href).href;
-  }
+  const QUESTION_RADIXES = QUESTION_OPTIONS.map(opts => opts.length);
 
-  function showToast(msg) {
-    const toast = document.getElementById("toast");
-    toast.textContent = msg;
-    toast.classList.add("show");
-    setTimeout(() => {
-      toast.classList.remove("show");
-    }, 3000);
-  }
-
-  function shareQuizToLine() {
-    const quizUrl = getQuizUrl();
-    const message = `今の心身に合う天然植物のお香を導き出す「調律香」の十の問いです。よければ試してみてください。\n\n▼十の問いはこちら\n${quizUrl}`;
-    const lineUrl = `https://line.me/R/msg/text/?${encodeURIComponent(message)}`;
-    window.open(lineUrl, "_blank");
-  }
-
-  function copyQuizUrl() {
-    const quizUrl = getQuizUrl();
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(quizUrl).then(() => {
-        showToast("十の問いのURLをコピーしました");
-      }).catch(() => {});
+  function encodeAnswersToShortCode(digits) {
+    let value = 0;
+    for (let i = 0; i < digits.length; i++) {
+      value = value * QUESTION_RADIXES[i] + digits[i];
     }
+    return value.toString(36).toUpperCase();
   }
 
-  function renderFromCode(rawCode) {
+  function decodeShortCodeToAnswers(shortCode) {
+    const cleaned = shortCode.trim();
+    if (!/^[0-9A-Za-z]+$/.test(cleaned)) return null;
+    let value = parseInt(cleaned, 36);
+    if (!Number.isSafeInteger(value) || value < 0) return null;
+    const digits = new Array(QUESTION_RADIXES.length).fill(0);
+    for (let i = QUESTION_RADIXES.length - 1; i >= 0; i--) {
+      const radix = QUESTION_RADIXES[i];
+      digits[i] = value % radix;
+      value = Math.floor(value / radix);
+    }
+    return value === 0 ? digits : null;
+  }
+
+  function parseRestoreCode(rawCode) {
     const normalized = rawCode.trim().toUpperCase();
-    const match = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R(\d{10})$/);
-    const errorEl = document.getElementById("errorMsg");
-    const resultEl = document.getElementById("readingResult");
-
-    if (!match) {
-      errorEl.style.display = "block";
-      resultEl.style.display = "none";
-      return false;
-    }
-
-    const digits = match[2].split("").map(Number);
-    for (let i = 0; i < questions.length; i++) {
-      if (digits[i] < 0 || digits[i] >= questions[i].options.length) {
-        errorEl.style.display = "block";
-        resultEl.style.display = "none";
-        return false;
+    const shortMatch = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R([0-9A-Z]{1,6})$/);
+    if (shortMatch) {
+      const digits = decodeShortCodeToAnswers(shortMatch[2]);
+      if (digits) {
+        return {
+          fullCode: `${shortMatch[1]}-R${encodeAnswersToShortCode(digits)}`,
+          digits
+        };
       }
     }
+    const legacyMatch = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R(\d{10})$/);
+    if (legacyMatch) {
+      const digits = legacyMatch[2].split("").map(Number);
+      const valid = digits.every((d, i) => d >= 0 && d < QUESTION_RADIXES[i]);
+      if (valid) {
+        return {
+          fullCode: `${legacyMatch[1]}-R${encodeAnswersToShortCode(digits)}`,
+          digits
+        };
+      }
+    }
+    return null;
+  }
 
-    let readings = [];
+  function buildReadingsFromAnswers(ansList) {
+    const readings = [];
     for (let i = 0; i < 9; i++) {
-      const opt = questions[i].options[digits[i]];
+      const opt = QUESTION_OPTIONS[i][ansList[i]];
       if (opt && opt.items && opt.items.length > 0) {
         readings.push(opt.reading);
       }
     }
-
-    const q10Opt = questions[9].options[digits[9]];
+    const q10Opt = QUESTION_OPTIONS[9][ansList[9]] || QUESTION_OPTIONS[9][0];
     const pickedReadings = readings.slice(0, 2).join("と、");
     const baseText = pickedReadings
       ? `今のあなたには、${pickedReadings}が最も求められています。日々の揺らぎを優しく整え、本来の静けさへと立ち返るための土台を調合します。`
       : `今のあなたには、穏やかな静けさと調和をそのまま保ち、内側の土台を健やかに整える調律が合っています。`;
     const futureText = q10Opt.reading + "を添えて仕上げます。";
-
-    const cleanFullCode = `${match[1]}-R${digits.join("")}`;
-    document.getElementById("shownCode").textContent = cleanFullCode;
-    document.getElementById("baseReading").textContent = baseText;
-    document.getElementById("futureReading").textContent = futureText;
-
-    errorEl.style.display = "none";
-    resultEl.style.display = "block";
-    return true;
+    return { baseText, futureText };
   }
 
-  function decodeAndShow() {
-    const inputVal = document.getElementById("codeInput").value;
-    if (renderFromCode(inputVal)) {
-      const normalized = inputVal.trim().toUpperCase();
-      window.history.replaceState({}, '', `${window.location.pathname}?c=${encodeURIComponent(normalized)}`);
+  function renderCode(rawCode) {
+    const parsed = parseRestoreCode(rawCode);
+    const errorEl = document.getElementById("errorText");
+    const resultEl = document.getElementById("resultArea");
+
+    if (!parsed) {
+      errorEl.style.display = "block";
+      resultEl.style.display = "none";
+      return;
     }
+
+    errorEl.style.display = "none";
+    const { baseText, futureText } = buildReadingsFromAnswers(parsed.digits);
+    document.getElementById("codeDisplay").textContent = parsed.fullCode;
+    document.getElementById("baseText").textContent = baseText;
+    document.getElementById("futureText").textContent = futureText;
+    resultEl.style.display = "block";
+  }
+
+  function restoreFromInput() {
+    const input = document.getElementById("codeInput");
+    renderCode(input.value);
   }
 
   window.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
-    const paramCode = params.get("c");
-    if (paramCode) {
-      document.getElementById("codeInput").value = paramCode.trim().toUpperCase();
-      renderFromCode(paramCode);
+    const codeParam = params.get("c") || params.get("code");
+    if (codeParam) {
+      document.getElementById("codeInput").value = codeParam;
+      renderCode(codeParam);
     }
   });
 </script>
-
 </body>
 </html>
