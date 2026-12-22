@@ -332,7 +332,21 @@
   }
 
   function parseRestoreCode(rawCode) {
-    const normalized = rawCode.trim().toUpperCase();
+    const normalized = rawCode.trim().toUpperCase().replace(/\s+/g, "");
+
+    const legacyMatch = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R(\d{10})$/);
+    if (legacyMatch) {
+      const rawDigits = legacyMatch[2].split("").map(Number);
+      const digits = rawDigits.map((d, i) => {
+        const max = QUESTION_OPTIONS[i].length;
+        if (d >= 0 && d < max) return d;
+        return Math.max(0, Math.min(max - 1, d));
+      });
+      return {
+        fullCode: `${legacyMatch[1]}-R${legacyMatch[2]}`,
+        digits
+      };
+    }
 
     const shortMatch = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R([0-9A-Z]{1,6})$/);
     if (shortMatch) {
@@ -340,18 +354,6 @@
       if (digits) {
         return {
           fullCode: `${shortMatch[1]}-R${encodeAnswersToShortCode(digits)}`,
-          digits
-        };
-      }
-    }
-
-    const legacyMatch = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R(\d{10})$/);
-    if (legacyMatch) {
-      const digits = legacyMatch[2].split("").map(Number);
-      const valid = digits.every((d, i) => d >= 0 && d < QUESTION_OPTIONS[i].length);
-      if (valid) {
-        return {
-          fullCode: `${legacyMatch[1]}-R${legacyMatch[2]}`,
           digits
         };
       }
