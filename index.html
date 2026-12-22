@@ -434,7 +434,7 @@
 
     <div class="code-box">
       <div class="code-caption">あなたの調合コード（読み解き復元コード付き）</div>
-      <div id="recipeCodeDisplay" class="code-value">HK-00.00-00.00-R0000000000</div>
+      <div id="recipeCodeDisplay" class="code-value">HK-00.00-00.00-R0</div>
       <div class="code-note">
         ※植物名は先入観なく香りを感じていただくため伏せております。<br>
         ※コピーしたコードはそのままSTORESの備考欄にお貼りください。
@@ -571,10 +571,62 @@
     }
   ];
 
+  const QUESTION_RADIXES = questions.map(q => q.options.length);
+
   let currentStep = 0;
   let answers = new Array(questions.length).fill(null);
   let generatedFullCode = "";
   let advancingTimer = null;
+
+  function encodeAnswersToShortCode(digits) {
+    let value = 0;
+    for (let i = 0; i < digits.length; i++) {
+      value = value * QUESTION_RADIXES[i] + digits[i];
+    }
+    return value.toString(36).toUpperCase();
+  }
+
+  function decodeShortCodeToAnswers(shortCode) {
+    const cleaned = shortCode.trim();
+    if (!/^[0-9A-Za-z]+$/.test(cleaned)) return null;
+    let value = parseInt(cleaned, 36);
+    if (!Number.isSafeInteger(value) || value < 0) return null;
+    const digits = new Array(QUESTION_RADIXES.length).fill(0);
+    for (let i = QUESTION_RADIXES.length - 1; i >= 0; i--) {
+      const radix = QUESTION_RADIXES[i];
+      digits[i] = value % radix;
+      value = Math.floor(value / radix);
+    }
+    return value === 0 ? digits : null;
+  }
+
+  function parseRestoreCode(rawCode) {
+    const normalized = rawCode.trim().toUpperCase();
+    const shortMatch = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R([0-9A-Z]{1,6})$/);
+    if (shortMatch) {
+      const digits = decodeShortCodeToAnswers(shortMatch[2]);
+      if (digits) {
+        return {
+          baseCode: shortMatch[1],
+          digits,
+          fullCode: `${shortMatch[1]}-R${encodeAnswersToShortCode(digits)}`
+        };
+      }
+    }
+    const legacyMatch = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R(\d{10})$/);
+    if (legacyMatch) {
+      const digits = legacyMatch[2].split("").map(Number);
+      const valid = digits.every((d, i) => d >= 0 && d < QUESTION_RADIXES[i]);
+      if (valid) {
+        return {
+          baseCode: legacyMatch[1],
+          digits,
+          fullCode: `${legacyMatch[1]}-R${encodeAnswersToShortCode(digits)}`
+        };
+      }
+    }
+    return null;
+  }
 
   function buildReadingsFromAnswers(ansList) {
     let readings = [];
@@ -611,16 +663,11 @@
     const params = new URLSearchParams(window.location.search);
     const savedCode = params.get("code");
     if (savedCode) {
-      const normalized = savedCode.trim().toUpperCase();
-      const match = normalized.match(/^(HK-\d{2}\.\d{2}-\d{2}\.\d{2})-R(\d{10})$/);
-      if (match) {
-        const digits = match[2].split("").map(Number);
-        const valid = digits.every((d, i) => d >= 0 && d < questions[i].options.length);
-        if (valid) {
-          const { baseText, futureText } = buildReadingsFromAnswers(digits);
-          showResultScreen(`${match[1]}-R${digits.join("")}`, baseText, futureText);
-          return;
-        }
+      const parsed = parseRestoreCode(savedCode);
+      if (parsed) {
+        const { baseText, futureText } = buildReadingsFromAnswers(parsed.digits);
+        showResultScreen(parsed.fullCode, baseText, futureText);
+        return;
       }
     }
 
@@ -805,7 +852,8 @@
 
     const baseCode = `HK-${formatNum(baseSelected[0])}.${formatNum(baseSelected[1])}-${formatNum(currentAccent)}.${formatNum(futureAccent)}`;
     const normalizedAnswers = answers.map(idx => (idx !== null && idx !== undefined ? idx : 0));
-    const fullCode = `${baseCode}-R${normalizedAnswers.join("")}`;
+    const shortRestoreCode = encodeAnswersToShortCode(normalizedAnswers);
+    const fullCode = `${baseCode}-R${shortRestoreCode}`;
 
     const { baseText, futureText } = buildReadingsFromAnswers(normalizedAnswers);
 
